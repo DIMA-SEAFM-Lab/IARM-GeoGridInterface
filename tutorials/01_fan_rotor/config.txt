@@ -1,0 +1,58 @@
+% =============================================================================
+% IARM-GeoGridInterface - Tutorial 01: fan rotor with tip gap
+% Run from any directory:  IARM_TurbGrid /path/to/01_fan_rotor/config.txt
+% Blade sections are read from ./Airfoils/sections/ (relative to this file).
+% Lengths are non-dimensional (scaled by the chord of the hub section).
+% Lines starting with '%' or '//' are comments.
+% =============================================================================
+
+%% OUTPUT
+% Base name of the output files: Rotor.geo, Rotor.vtk, Rotor_z.vtk, Rotor_full.vtk
+mesh_file_name = "Rotor";
+% gmsh binary (name in PATH or full path)
+gmsh_executable = gmsh
+
+%% 2D SECTION MESH
+% Distance of the O-grid offset curve from the airfoil
+offset_distance = 0.025;
+% Shift of the inlet/outlet boundaries
+shift_inlet_outlet = 1;
+
+N_points_inlet = 20;
+LETE_2_farField = 25;
+N_points_far_out = 15;
+
+% Points across the O-grid (airfoil to offset) and on the trailing edge
+NpointsVertical = 15;
+NpointsTE = 7;
+
+% Points along the radius between two consecutive sections
+NpointsRadial = 5;
+
+% Target cell size on the airfoil and in the wake
+dx_airfoil = 0.01;
+dx_wake = 0.005;
+wake_length = 0.025;
+
+% First-cell sizes used for the grading
+firstLayerThickness_y = 0.0005;
+firstLayerThickness_TE = 0.002;
+firstLayerThickness_LE = 0.002;
+firstLayerThickness_wake = 0.002;
+firstLayerThickness_farfield = 0.025;
+
+%% ROTOR
+% Height of the domain (relative to the chord)
+h = 0.6;
+% Number of blades
+Nb = 9;
+% Number of radial sections used to build the blade (min 3)
+NzoneTotal = 3;
+
+% 1 = full 3D rotor mesh, 0 = only the .geo of the hub section (2D)
+full_3D = 1;
+% Tip gap between blade tip and casing (1 = yes, 0 = no) and its height
+tip_gap = 1;
+tip_gap_height = 0.1;
+% Thickness of the boundary-layer zone at hub and tip
+hub_BL = 0.1;
